@@ -34,10 +34,13 @@
 # Important System Environment Variables
 SCRIPTS=/etc/profile.d/*.sh
 
-for f in $SCRIPTS
-do
-    source $f
-done
+if [ -f $SCRIPTS ];
+then
+    for f in $SCRIPTS
+    do
+        source $f
+    done
+fi
 
 mkdir -p tmp
 mkdir -p lock
