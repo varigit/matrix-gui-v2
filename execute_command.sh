@@ -32,13 +32,14 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 # Important System Environment Variables
-SCRIPTS=/etc/profile.d/*.sh
+DIR=/etc/profile.d
+SCRIPTS=$DIR/*.sh
 
-if [ -f $SCRIPTS ];
+if [ "$(ls -A $DIR)" ];
 then
     for f in $SCRIPTS
     do
-        source $f
+	source $f
     done
 fi
 
